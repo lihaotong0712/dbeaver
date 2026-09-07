@@ -7,8 +7,8 @@ import java.util.Scanner;
 import java.util.Set;
 
 public class Main {
-    public static Set<String> productIds = Set.of("dbeaver-ue", "dbeaver-ee", "dbeaver-te");
-    public static Set<String> productVersions = Set.of("26.0", "26.1");
+    public static Set<String> productIds = Set.of("dbeaver-ue", "dbeaver-ee", "dbeaver-le", "dbeaver-te", "dbvr-pro");
+    public static Set<String> productVersions = Set.of("26.0", "26.1", "26.2");
 
     public static void main(String[] args) {
         try {
@@ -23,40 +23,94 @@ public class Main {
             if (!productVersions.contains(productVersion)) {
                 throw new IllegalArgumentException("Invalid Product Version");
             }
-            ProductInfo productInfo = switch (productId) {
-                case "dbeaver-ue" ->
-                        new ProductInfo("dbeaver-ue", "DB", "DBeaver Ultimate", "DBeaver Ultimate Edition", productVersion, LMProductType.DESKTOP, LMLicenseType.ULTIMATE, ProductInfo.DESKTOP_FLAG);
-                case "dbeaver-ee" ->
-                        new ProductInfo("dbeaver-ee", "DB", "DBeaver Enterprise", "DBeaver Enterprise Edition", productVersion, LMProductType.DESKTOP, LMLicenseType.ULTIMATE, ProductInfo.DESKTOP_FLAG);
-                case "dbeaver-te" ->
-                        new ProductInfo(" cloudbeaver-dc", "DB", "DBeaver Team", "DBeaver Team Edition", productVersion, LMProductType.SERVER, LMLicenseType.TEAM, ProductInfo.SERVER_FLAG);
-                default -> null;
-            };
-            OwnerInfo ownerInfo = OwnerInfo.DEFAULT;
+            String id;
+            String name;
+            String description;
+            String owner;
+            boolean server;
+
+            switch (productId) {
+                case "dbeaver-ue" -> {
+                    id = "dbeaver-ue";
+                    name = "DBeaver Ultimate";
+                    description = "DBeaver Ultimate Edition";
+                    owner = "Ultimate User";
+                    server = false;
+                }
+                case "dbeaver-ee" -> {
+                    id = "dbeaver-ee";
+                    name = "DBeaver Enterprise";
+                    description = "DBeaver Enterprise Edition";
+                    owner = "Enterprise User";
+                    server = false;
+                }
+                case "dbeaver-le" -> {
+                    id = "dbeaver-le";
+                    name = "DBeaver Lite";
+                    description = "DBeaver Lite Edition";
+                    owner = "Lite User";
+                    server = false;
+                }
+                case "dbeaver-te" -> {
+                    id = "cloudbeaver-dc";
+                    name = "DBeaver Team";
+                    description = "DBeaver Team Edition";
+                    owner = "Team User";
+                    server = true;
+                }
+                case "dbvr-pro" -> {
+                    id = "dbvr-pro";
+                    name = "dbvr";
+                    description = "DBvr Pro Edition";
+                    owner = "Headless User";
+                    server = true;
+                }
+                default -> throw new IllegalArgumentException(
+                        "Invalid Product ID: " + productId
+                );
+            }
+
+            ProductInfo productInfo = new ProductInfo(
+                    id,
+                    "DB",
+                    name,
+                    description,
+                    productVersion,
+                    server ? LMProductType.SERVER : LMProductType.DESKTOP,
+                    server ? LMLicenseType.TEAM : LMLicenseType.ULTIMATE,
+                    server ? ProductInfo.SERVER_FLAG : ProductInfo.DESKTOP_FLAG
+            );
+
+            OwnerInfo ownerInfo = new OwnerInfo(
+                    "080601",
+                    "DBeaver Corporation",
+                    owner,
+                    "developer@dbeaver.com"
+            );
             System.out.print("Custom Owner Info? [yN]");
             String input = scanner.nextLine().trim();
             if (input.equalsIgnoreCase("y")) {
                 System.out.printf("Owner Id: [%s]", ownerInfo.id());
-                String id = scanner.nextLine().trim();
-                if (id.isEmpty()) {
+                String ownerId = scanner.nextLine().trim();
+                if (ownerId.isEmpty()) {
                     throw new IllegalArgumentException("Invalid Owner ID");
                 }
                 System.out.printf("Owner Company: [%s]", ownerInfo.company());
-                String company = scanner.nextLine().trim();
-                if (company.isEmpty()) {
+                String ownerCompany = scanner.nextLine().trim();
+                if (ownerCompany.isEmpty()) {
                     throw new IllegalArgumentException("Invalid Owner Company");
                 }
                 System.out.printf("Owner Name: [%s]", ownerInfo.name());
-                String name = scanner.nextLine().trim();
-                if (name.isEmpty()) {
+                String ownerName = scanner.nextLine().trim();
+                if (ownerName.isEmpty()) {
                     throw new IllegalArgumentException("Invalid Owner Name");
                 }
                 System.out.printf("Owner Email: [%s]", ownerInfo.email());
-                String email = scanner.nextLine().trim();
-                if (email.isEmpty()) {
+                String ownerEmail = scanner.nextLine().trim();
+                if (ownerEmail.isEmpty()) {
                     throw new IllegalArgumentException("Invalid Owner Email");
                 }
-                ownerInfo = new OwnerInfo(id, company, name, email);
+                ownerInfo = new OwnerInfo(ownerId, ownerCompany, ownerName, ownerEmail);
             }
             License.generateLicense(productInfo, ownerInfo);
         } catch (Exception e) {

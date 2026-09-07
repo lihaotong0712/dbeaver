@@ -4,8 +4,8 @@ set -e
 
 UPSTREAM_REGISTRY="dbeaver"
 BUILD_REGISTRY="dbeaver-rev"
-VERSION_TAG="26.1.0"
-JDK_VERSION="21"
+VERSION_TAG="26.2.0"
+JDK_VERSION="25"
 DBEAVER_IMAGES=(
   "cloudbeaver-dc:$VERSION_TAG:domain-controller:build"
   "cloudbeaver-qm:$VERSION_TAG:query-manager:build"
@@ -59,7 +59,7 @@ function build_multi_platform_image() {
     --build-arg BASE_IMAGE="$base_image" \
     --build-arg PRODUCT="$product" \
     --build-arg JDK="jdk$JDK_VERSION" \
-    . --push
+    . # --push
 }
 
 function tag_multi_platform_image() {

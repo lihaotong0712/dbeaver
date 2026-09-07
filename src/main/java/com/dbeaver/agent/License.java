@@ -17,7 +17,7 @@ public class License {
             throw new IllegalArgumentException("ProductInfo Required");
         }
         if (ownerInfo == null) {
-            ownerInfo = OwnerInfo.DEFAULT;
+            throw new IllegalArgumentException("OwnerInfo Required");
         }
         LMProduct TEST_PRODUCT = new LMProduct(
                 productInfo.id(),
