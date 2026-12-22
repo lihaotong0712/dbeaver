@@ -11,7 +11,7 @@
 ## 怎么用?
 
 直接 `mvn package` 构建就可以了.
-生成的 `dbeaver-agent-26.2-SNAPSHOT-jar-with-dependencies.jar` 重命名为 `dbeaver-agent.jar` 放到 DBeaver 安装目录
+生成的 `dbeaver-agent-26.3-SNAPSHOT-jar-with-dependencies.jar` 重命名为 `dbeaver-agent.jar` 放到 DBeaver 安装目录
 
 运行 `java -cp "./dbeaver-agent.jar:plugins/*" com.dbeaver.agent.Main` 生成许可证密钥
 
@@ -53,7 +53,7 @@ plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.2.1500.v20250801-0854
 
 ## Team Docker
 
-生成的 `dbeaver-agent-26.2-SNAPSHOT-jar-with-dependencies.jar` 重命名为 `dbeaver-agent.jar` 放到 team 目录
+生成的 `dbeaver-agent-26.3-SNAPSHOT-jar-with-dependencies.jar` 重命名为 `dbeaver-agent.jar` 放到 team 目录
 
 ## 支持版本
 
@@ -62,3 +62,4 @@ plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.2.1500.v20250801-0854
 - 26.1.0 (Windows, Ubuntu)
 - 26.2.0 (Windows, Ubuntu)
 - 26.2.0.1 (Windows, Ubuntu)
+- 26.3.0 (Windows, Ubuntu)

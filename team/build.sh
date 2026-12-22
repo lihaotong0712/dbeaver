@@ -4,7 +4,7 @@ set -e
 
 UPSTREAM_REGISTRY="dbeaver"
 BUILD_REGISTRY="dbeaver-rev"
-VERSION_TAG="26.2.0"
+VERSION_TAG="26.3.0"
 JDK_VERSION="25"
 DBEAVER_IMAGES=(
   "cloudbeaver-dc:$VERSION_TAG:domain-controller:build"

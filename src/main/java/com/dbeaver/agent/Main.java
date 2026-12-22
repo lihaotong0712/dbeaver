@@ -8,7 +8,7 @@ import java.util.Set;
 
 public class Main {
     public static Set<String> productIds = Set.of("dbeaver-ue", "dbeaver-ee", "dbeaver-le", "dbeaver-te", "dbvr-pro");
-    public static Set<String> productVersions = Set.of("26.0", "26.1", "26.2");
+    public static Set<String> productVersions = Set.of("26.0", "26.1", "26.2", "26.3");
 
     public static void main(String[] args) {
         try {

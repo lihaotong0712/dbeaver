@@ -11,7 +11,7 @@ Place the following packages in the `lib` folder and update `pom.xml`.
 ## How to use
 
 Simply run `mvn package` to build.
-Rename the generated `dbeaver-agent-26.2-SNAPSHOT-jar-with-dependencies.jar` to `dbeaver-agent.jar` and place it in the DBeaver installation directory.
+Rename the generated `dbeaver-agent-26.3-SNAPSHOT-jar-with-dependencies.jar` to `dbeaver-agent.jar` and place it in the DBeaver installation directory.
 
 Run `java -cp "./dbeaver-agent.jar:plugins/*" com.dbeaver.agent.Main` to generate the license key.
 
@@ -53,7 +53,7 @@ plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.2.1500.v20250801-0854
 
 ## Team Docker
 
-Rename the generated `dbeaver-agent-26.2-SNAPSHOT-jar-with-dependencies.jar` to `dbeaver-agent.jar` and place it in the `team` directory.
+Rename the generated `dbeaver-agent-26.3-SNAPSHOT-jar-with-dependencies.jar` to `dbeaver-agent.jar` and place it in the `team` directory.
 
 ## Supported Versions
 
@@ -62,3 +62,4 @@ The following are the versions that have been tested:
 - 26.1.0 (Windows, Ubuntu)
 - 26.2.0 (Windows, Ubuntu)
 - 26.2.0.1 (Windows, Ubuntu)
+- 26.3.0 (Windows, Ubuntu)
